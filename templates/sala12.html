@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala 12 · El laberinto</title>
+    <!-- Usamos rutas relativas para simplificar este primer ejemplo.
+         En Jinja, url_for genera las URL según la configuración de Flask,
+         aunque no reutilicemos la plantilla. Evita depender de la URL actual
+         y se adapta si cambia la ruta pública de static o el prefijo de la aplicación. -->
+    <link rel="stylesheet" href="static/css/sala1.css">
+    <script src="static/js/sala1.js" defer></script>
+</head>
+<body>
+    <main class="aventura">
+        <header class="cabecera">
+            <span>El laberinto</span>
+            <div class="relojes" role="group" aria-label="Tiempo restante">
+                <!-- Cada span es un reloj independiente que puedes repetir con un for. -->
+                 {% for i in range(1,session["tiempo"] +1) %}
+                <span class="reloj" role="img" aria-label="Reloj de arena"></span>
+                {% endfor%}
+            </div>
+            <h1>Sala 12 <span aria-hidden="true">/</span> La luz del exterior</h1>
+        </header>
+
+        <section class="relato" aria-label="Tu aventura">
+            <p>¡Luz del día! Más allá de la escalera se abre el bosque. Has encontrado la salida del laberinto. Por fin puedes dejar atrás la oscuridad.</p>
+        </section>
+
+        <figure class="escena" aria-label="Sala 12 del laberinto">
+            <img class="sala" src="static/img/sala12.png"
+                 alt="La luz del exterior: una escalera hacia el exterior."
+                 width="1448" height="1086">
+            <!-- Contornos sobre las dimensiones originales de sala12.png. -->
+            <svg class="pasadizos" viewBox="0 0 1448 1086" xmlns="http://www.w3.org/2000/svg"
+                 aria-label="Elige un pasadizo">
+                <!-- Camino hacia S11; se marca si vienes de esa sala. -->
+                <a class="pasadizo {% if marca == 'S11' %}pasadizo--origen{% endif %}" href="/sala11" aria-label="Ir a la sala 11" tabindex="0">
+                    <path d="M 97,725 L 93,496 L 116,423 L 166,380 L 225,380 L 279,427 L 310,504 L 310,702 L 205,745 Z" />
+                </a>
+            </svg>
+            <img class="antorcha" src="static/img/antorcha%20flameante.gif"
+                 alt="" aria-hidden="true" width="382" height="255">
+        </figure>
+    </main>
+</body>
+</html>

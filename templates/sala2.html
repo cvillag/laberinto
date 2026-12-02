@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala 2 · El laberinto</title>
+    <!-- Usamos rutas relativas para simplificar este primer ejemplo.
+         En Jinja, url_for genera las URL según la configuración de Flask,
+         aunque no reutilicemos la plantilla. Evita depender de la URL actual
+         y se adapta si cambia la ruta pública de static o el prefijo de la aplicación. -->
+    <link rel="stylesheet" href="static/css/sala1.css">
+    <script src="static/js/sala1.js" defer></script>
+</head>
+<body>
+    <main class="aventura">
+        <header class="cabecera">
+            <span>El laberinto</span>
+            <div class="relojes" role="group" aria-label="Tiempo restante">
+                <!-- Cada span es un reloj independiente que puedes repetir con un for. -->
+                 {% for i in range(1,session["tiempo"] +1) %}
+                <span class="reloj" role="img" aria-label="Reloj de arena"></span>
+                {% endfor%}
+            </div>
+            <h1>Sala 02 <span aria-hidden="true">/</span> La encrucijada</h1>
+        </header>
+
+        <section class="relato" aria-label="Tu aventura">
+            <p>Tres caminos se abren ante ti. Tres pasadizos se pierden en la oscuridad entre las rocas. La alarma está cada vez más cerca. Elige por dónde continuar.</p>
+        </section>
+
+        <figure class="escena" aria-label="Tres salidas en la segunda sala del laberinto">
+            <img class="sala" src="static/img/sala2.png"
+                 alt="Una cueva con un pasadizo a la izquierda, un pasadizo central y otro pasadizo a la derecha."
+                 width="1672" height="941">
+            <!-- Áreas ajustadas a sala2.png, con margen alrededor de las entradas. -->
+            <!-- Añade tu condición Jinja en el atributo class de cada enlace:
+                 conserva pasadizo y añade pasadizo--origen cuando coincida marca.
+                 Correspondencia propuesta: izquierda S1, centro S4, derecha S5. -->
+            <svg class="pasadizos" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg"
+                 aria-label="Elige un pasadizo">
+                <!-- Origen S1: condición de clase aquí. La sala 1 usa la ruta /. -->
+                <a class="pasadizo {% if marca == 'S1' %}pasadizo--origen{% endif %}" href="/sala1" aria-label="Entrar en el pasadizo izquierdo" tabindex="0">
+                    <path d="M 90,510 L 85,405 L 100,345 L 130,305 L 175,280 L 225,280 L 275,305 L 305,350 L 325,410 L 320,465 L 300,510 Z" />
+                </a>
+                <!-- Origen S4: condición de clase aquí. -->
+                <a class="pasadizo {% if marca == 'S4' %}pasadizo--origen{% endif %}" href="/sala4" aria-label="Entrar en el pasadizo central" tabindex="0">
+                    <path d="M 675,495 L 675,335 L 690,275 L 720,235 L 770,205 L 825,195 L 875,210 L 920,250 L 945,310 L 955,390 L 940,455 L 920,495 Z" />
+                </a>
+                <!-- Origen S5: condición de clase aquí. -->
+                <a class="pasadizo {% if marca == 'S5' %}pasadizo--origen{% endif %}" href="/sala5" aria-label="Entrar en el pasadizo derecho" tabindex="0">
+                    <path d="M 1350,605 L 1350,500 L 1370,450 L 1405,410 L 1450,380 L 1500,375 L 1550,395 L 1590,435 L 1615,490 L 1620,550 L 1600,605 Z" />
+                </a>
+            </svg>
+            <img class="antorcha" src="static/img/antorcha%20flameante.gif"
+                 alt="" aria-hidden="true" width="382" height="255">
+        </figure>
+    </main>
+</body>
+</html>

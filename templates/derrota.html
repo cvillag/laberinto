@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Derrota · El laberinto</title>
+    <link rel="stylesheet" href="static/css/sala1.css">
+</head>
+<body>
+    <main class="aventura aventura--derrota">
+        <header class="cabecera">
+            <span>El laberinto</span>
+            <h1>Fin de la aventura</h1>
+        </header>
+        <section class="relato derrota" aria-labelledby="titulo-derrota">
+            <span class="derrota__simbolo" aria-hidden="true">×</span>
+            <h2 id="titulo-derrota">Has sido atrapado</h2>
+            <p>{{ mensaje }}</p>
+            <img class="derrota__imagen" src="static/img/derrota.png" alt="Fin de la aventura en el laberinto">
+            <a class="boton-reinicio" href="/">Volver a intentarlo</a>
+        </section>
+    </main>
+</body>
+</html>

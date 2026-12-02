@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala 1 · El laberinto</title>
+    <link rel="stylesheet" href="static/css/sala1.css">
+    <script src="static/js/sala1.js" defer></script>
+</head>
+<body>
+    <main class="aventura">
+        <header class="cabecera">
+            <span>El laberinto</span>
+            <div class="relojes" role="group" aria-label="Tiempo restante">
+                <!-- Cada span es un reloj independiente que puedes repetir con un for. -->
+                 {% for i in range(1,session["tiempo"] +1) %}
+                <span class="reloj" role="img" aria-label="Reloj de arena"></span>
+                {% endfor%}
+            </div>
+            <h1>Sala 01 <span aria-hidden="true">/</span> La huida</h1>
+        </header>
+
+        <section class="relato" aria-label="Tu aventura">
+            <p>{{texto}}</p>
+        </section>
+
+        <figure class="escena" aria-label="La primera sala del laberinto, iluminada por tu antorcha">
+            <img class="sala" src="static/img/sala1.png"
+                 alt="Una cueva oscura con dos pasadizos y los restos de una reja abierta."
+                 width="1672" height="941">
+            <!-- Coordenadas sobre el tamaño original de la imagen; se escalan con ella.
+                 Cambia los href cuando definas las rutas de las siguientes salas. -->
+            <svg class="pasadizos" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg"
+                 aria-label="Elige un pasadizo">
+                <a class="pasadizo {% if marca == 'S2' %}pasadizo--origen{% endif %}" href="/sala2" aria-label="Entrar en el pasadizo izquierdo" tabindex="0">
+                    <path d="M 310,416 L 316,382 L 310,348 L 320,315
+                             L 326,282 L 342,250 L 366,223 L 398,208
+                             L 430,207 L 460,218 L 483,239 L 502,266
+                             L 524,296 L 542,326 L 552,359 L 570,388
+                             L 584,418 L 544,428 L 499,423 L 455,430
+                             L 411,423 L 365,430 L 333,424 Z" />
+                </a>
+                <a class="pasadizo {% if marca == 'S3' %}pasadizo--origen{% endif %}" href="/sala3" aria-label="Entrar en el pasadizo derecho" tabindex="0">
+                    <path d="M 1160,415 L 1172,382 L 1172,350 L 1180,319
+                             L 1194,289 L 1207,258 L 1230,232 L 1258,217
+                             L 1287,213 L 1315,224 L 1340,242 L 1364,262
+                             L 1386,285 L 1400,312 L 1417,337 L 1427,368
+                             L 1426,394 L 1440,419 L 1403,430 L 1365,425
+                             L 1320,433 L 1277,427 L 1235,431 L 1195,425 Z" />
+                </a>
+            </svg>
+            <img class="antorcha" src="static/img/antorcha%20flameante.gif"
+                 alt="" aria-hidden="true" width="382" height="255">
+        </figure>
+    </main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala 3 · El laberinto</title>
+    <!-- Usamos rutas relativas para simplificar este primer ejemplo.
+         En Jinja, url_for genera las URL según la configuración de Flask,
+         aunque no reutilicemos la plantilla. Evita depender de la URL actual
+         y se adapta si cambia la ruta pública de static o el prefijo de la aplicación. -->
+    <link rel="stylesheet" href="static/css/sala1.css">
+    <script src="static/js/sala1.js" defer></script>
+</head>
+<body>
+    <main class="aventura">
+        <header class="cabecera">
+            <span>El laberinto</span>
+            <div class="relojes" role="group" aria-label="Tiempo restante">
+                <!-- Cada span es un reloj independiente que puedes repetir con un for. -->
+                 {% for i in range(1,session["tiempo"] +1) %}
+                <span class="reloj" role="img" aria-label="Reloj de arena"></span>
+                {% endfor%}
+            </div>
+            <h1>Sala 03 <span aria-hidden="true">/</span> Los cuatro caminos</h1>
+        </header>
+
+        <section class="relato" aria-label="Tu aventura">
+            <p>Cuatro caminos se cruzan entre las rocas. Los pasadizos se abren a distintas alturas entre las sombras. Elige con cuidado.</p>
+        </section>
+
+        <figure class="escena" aria-label="Sala 3 del laberinto">
+            <img class="sala" src="static/img/sala3.png"
+                 alt="Los cuatro caminos: 4 caminos entre las sombras."
+                 width="1672" height="941">
+            <!-- Áreas ajustadas a sala3.png, con margen alrededor de las cuatro entradas. -->
+            <svg class="pasadizos" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg"
+                 aria-label="Elige un pasadizo">
+                <!-- Camino hacia S1; se marca si vienes de esa sala. -->
+                <a class="pasadizo {% if marca == 'S1' %}pasadizo--origen{% endif %}" href="/sala1" aria-label="Ir a la sala 1" tabindex="0">
+                    <path d="M 175,390 L 175,310 L 190,265 L 215,235 L 250,220 L 290,225 L 325,250 L 350,295 L 355,350 L 340,390 Z" />
+                </a>
+                <!-- Camino hacia S6; se marca si vienes de esa sala. -->
+                <a class="pasadizo {% if marca == 'S6' %}pasadizo--origen{% endif %}" href="/sala6" aria-label="Ir a la sala 6" tabindex="0">
+                    <path d="M 980,260 L 980,190 L 995,150 L 1020,125 L 1060,110 L 1100,115 L 1135,140 L 1155,180 L 1150,225 L 1130,250 Z" />
+                </a>
+                <!-- Camino hacia S5; se marca si vienes de esa sala. -->
+                <a class="pasadizo {% if marca == 'S5' %}pasadizo--origen{% endif %}" href="/sala5" aria-label="Ir a la sala 5" tabindex="0">
+                    <path d="M 1360,475 L 1360,370 L 1380,320 L 1420,280 L 1470,255 L 1520,260 L 1565,290 L 1595,335 L 1600,395 L 1580,450 L 1545,475 Z" />
+                </a>
+                <!-- Camino hacia S7; se marca si vienes de esa sala. -->
+                <a class="pasadizo {% if marca == 'S7' %}pasadizo--origen{% endif %}" href="/sala7" aria-label="Ir a la sala 7" tabindex="0">
+                    <path d="M 765,675 L 765,555 L 780,500 L 815,455 L 860,425 L 910,415 L 955,430 L 995,465 L 1020,515 L 1030,580 L 1015,640 L 990,675 Z" />
+                </a>
+            </svg>
+            <img class="antorcha" src="static/img/antorcha%20flameante.gif"
+                 alt="" aria-hidden="true" width="382" height="255">
+        </figure>
+    </main>
+</body>
+</html>
